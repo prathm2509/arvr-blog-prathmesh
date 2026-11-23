@@ -1,0 +1,34 @@
+# The GitHub workflow passes the real address automatically when it builds.
+baseURL = 'https://prathm2509.github.io/arvr-blog-prathmesh/'
+locale = 'en-us'
+title = 'IARVR Lab Blog'
+theme = 'PaperMod'
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  description = 'Progress log for the Introduction to AR/VR course: lab tasks and the final VR project.'
+  defaultTheme = 'auto'      # follows the visitor's light/dark setting
+  ShowReadingTime = true
+  ShowCodeCopyButtons = true
+  ShowToc = true             # table of contents on each post
+  ShowBreadCrumbs = true
+  ShowPostNavLinks = true
+
+  [params.homeInfoParams]
+    Title = 'IARVR Lab Blog'
+    Content = 'Weekly progress on the course labs and my final Meta Quest 3 project: what I built, what worked, what did not.'
+
+[menu]
+  [[menu.main]]
+    name = 'Posts'
+    url = '/posts/'
+    weight = 10
+  [[menu.main]]
+    name = 'About'
+    url = '/about/'
+    weight = 20
+
+[markup.highlight]
+  style = 'monokai'
