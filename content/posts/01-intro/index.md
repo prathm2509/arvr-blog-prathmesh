@@ -24,7 +24,7 @@ We each have to design two things:
 
 The course gives you a working example of each, and then asks you to come up with your own.
 
-Designing the locomotion technique is tricky because it may cause motion sickness, skipped coins or fatigue. I had a lot of initial ideas that I decided to shelve because of one of the reasons I mentioned above.
+Designing the locomotion technique is tricky because it may cause motion sickness, skipped coins or fatigue. I had a lot of initial ideas that I decided to shelve for one of the reasons I mentioned above, or because they had been done too often.
 
 ## What you'll find here
 

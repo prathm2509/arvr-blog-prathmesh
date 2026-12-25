@@ -18,7 +18,7 @@ theme = 'PaperMod'
 
   [params.homeInfoParams]
     Title = 'IARVR Lab Blog'
-    Content = 'Weekly progress on the course labs and my final Meta Quest 3 project: what I built, what worked, what did not.'
+    Content = 'Weekly progress on the course labs and my final Meta Quest 3S project: what I built, what worked, what did not.'
 
 [menu]
   [[menu.main]]
