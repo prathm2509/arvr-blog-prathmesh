@@ -1,0 +1,53 @@
+/* Frosted glass for the menu, banner and cards. Post text stays on a plain background. */
+:root {
+    --glass: linear-gradient(135deg, rgba(255,255,255,.62), rgba(240,249,254,.3));
+    --glass-edge: rgba(255,255,255,.85);
+    --glass-shadow: 0 14px 40px rgba(16,41,61,.14), inset 0 1px 0 rgba(255,255,255,.9);
+    --glow-1: #93cbf0; --glow-2: #a3dfb6; --glow-3: #f6eeb0;
+}
+:root[data-theme="dark"] {
+    --glass: linear-gradient(135deg, rgba(60,104,134,.42), rgba(22,46,64,.42));
+    --glass-edge: rgba(170,215,240,.22);
+    --glass-shadow: 0 14px 40px rgba(0,0,0,.38), inset 0 1px 0 rgba(200,232,250,.16);
+    --glow-1: #17567f; --glow-2: #1c5a3b; --glow-3: #4c4a1c;
+}
+
+/* Soft colour behind everything, so the glass has something to blur */
+body, .list, [data-theme="dark"] .list { background: var(--theme); }
+body::before {
+    content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(60vw 60vh at 0% 15%, var(--glow-1), transparent 72%),
+        radial-gradient(46vw 52vh at 26% 88%, var(--glow-1), transparent 72%),
+        radial-gradient(56vw 64vh at 86% 74%, var(--glow-2), transparent 70%),
+        radial-gradient(34vw 34vh at 58% 100%, var(--glow-3), transparent 70%);
+}
+
+.header, .home-hero-text, .post-card, .post-entry {
+    background: var(--glass);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    backdrop-filter: blur(18px) saturate(160%);
+}
+.header { position: sticky; top: 0; z-index: 10; box-shadow: 0 1px 0 var(--glass-edge); }
+.post-card, .post-entry { border-color: var(--glass-edge); border-radius: 20px; box-shadow: var(--glass-shadow); }
+.post-card-image { margin: 10px 10px 0; border-radius: 13px; overflow: hidden; }
+:target, h1, h2, h3 { scroll-margin-top: 80px; }
+
+/* Reading panel: almost solid, so long text stays easy to read */
+.post-single { padding: 28px 36px 36px; border-radius: 22px; background: color-mix(in srgb, var(--entry) 90%, transparent); box-shadow: var(--glass-shadow); }
+
+/* Banner: glass panel on the right, coins visible on the left */
+.home-hero { position: relative; display: flex; align-items: center; justify-content: flex-end; min-height: 500px; padding: 32px; border-radius: 26px; box-shadow: var(--glass-shadow); }
+.home-hero img { position: absolute; left: 0; bottom: 0; height: 74%; object-fit: cover; object-position: left bottom; }
+.home-hero-text { --glass: linear-gradient(135deg, rgba(255,255,255,.7), rgba(236,247,253,.44)); position: relative; z-index: 1; max-width: 436px; padding: 30px; border: 1px solid rgba(255,255,255,.75); border-radius: 24px; box-shadow: 0 18px 50px rgba(11,34,52,.28), inset 0 1px 0 rgba(255,255,255,.9); }
+.home-hero h1 { font-size: clamp(32px, 5vw, 45px); }
+
+@media (max-width: 700px) {
+    .home-hero { align-items: flex-start; min-height: 520px; padding: 16px; }
+    .home-hero img { height: 56%; }
+    .home-hero-text { padding: 24px 22px; }
+    .post-single { padding: 20px 18px 26px; }
+}
+/* Solid panels for people who ask for less transparency, or whose browser can't blur */
+@media (prefers-reduced-transparency: reduce) { .header, .post-card, .post-entry { background: var(--entry); } .home-hero-text { background: #eef6fb; } }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .header, .post-card, .post-entry { background: var(--entry); } .home-hero-text { background: #eef6fb; } }

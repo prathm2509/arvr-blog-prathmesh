@@ -5,6 +5,12 @@ title = 'My first idea: lasers and flying'
 summary = 'My first idea had flying, lasers and enemies to fight. It was missing the two things the course is about.'
 tags = ['ideas', 'final project']
 ShowToc = false
+
+[cover]
+  image = 'cover.jpg'
+  alt = 'A coin frozen in ice, high above the rooftops of the course'
+  relative = true
+  hiddenInSingle = true
 +++
 
 My first idea for the project was simple: you fly, and you shoot lasers. The inspiration came from some of my favourite TV shows and movies.

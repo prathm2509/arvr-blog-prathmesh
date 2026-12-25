@@ -5,6 +5,12 @@ title = 'Hello! What this blog is about'
 summary = 'A complete VR beginner, a parkour course full of coins, and one job: invent a new way to move through it.'
 tags = ['intro']
 ShowToc = false
+
+[cover]
+  image = 'cover.jpg'
+  alt = 'The START banner of the course, seen through the headset'
+  relative = true
+  hiddenInSingle = true
 +++
 
 Hi, I'm Prathmesh, a student at TU Darmstadt. I am studying MSc Computer Science, and I am currently in my 1st semester. I am interested in LLMs and agents. Besides that, I am a huge football and basketball fan, and I love listening to different types of music.

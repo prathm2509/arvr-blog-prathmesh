@@ -1,0 +1,115 @@
+/* Frozen to spring: icy blues with green accents, from the game's melting world. */
+:root {
+    --theme: #f2f8fc;
+    --entry: #ffffff;
+    --primary: #10293d;
+    --secondary: #4d687b;
+    --tertiary: #b9d3e3;
+    --content: #1f3a4d;
+    --code-bg: #e3eff7;
+    --border: #d5e5ef;
+    --ice: #0f6ea3;
+    --spring: #23804a;
+    --radius: 12px;
+    --hero-top: #7fb4dc;
+    --hero-ink: #0b2234;
+}
+
+:root[data-theme="dark"] {
+    --theme: #0c1a26;
+    --entry: #132737;
+    --primary: #e3eff7;
+    --secondary: #9db5c5;
+    --tertiary: #2f526a;
+    --content: #c8d9e4;
+    --code-bg: #1a3245;
+    --code-block-bg: #132737;
+    --border: #21394b;
+    --ice: #7cc7f0;
+    --spring: #7ed492;
+}
+
+.list,
+[data-theme="dark"] .list { background: var(--theme); }
+
+/* Thin line across the top: ice melting into spring */
+.header { border-top: 4px solid; border-image: linear-gradient(90deg, #5aa9dc, #a9d8ee 55%, #3fa564) 1; }
+
+#menu .active { border-bottom-color: var(--spring); }
+
+/* Home page */
+.main:has(.home-hero) { max-width: calc(var(--nav-width) + var(--gap) * 2); }
+
+.home-hero {
+    overflow: hidden;
+    border-radius: 18px;
+    background: linear-gradient(180deg, var(--hero-top), #a5cfe0 60%, #c3dfd4);
+    color: var(--hero-ink);
+}
+.home-hero-text { padding: 44px 40px 8px; max-width: 640px; }
+.home-hero h1 { color: var(--hero-ink); font-size: clamp(34px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.02em; }
+.home-hero p { margin: 14px 0 22px; font-size: 18px; line-height: 1.55; }
+.home-hero img {
+    display: block;
+    width: 100%;
+    height: auto;
+    -webkit-mask-image: linear-gradient(180deg, transparent, #000 38%);
+    mask-image: linear-gradient(180deg, transparent, #000 38%);
+}
+.hero-button {
+    display: inline-block;
+    padding: 11px 20px;
+    border-radius: 999px;
+    background: #1b6e3f;
+    color: #fff;
+    font-weight: 600;
+}
+.hero-button:hover { background: #155a33; }
+
+.home-heading { margin: 44px 0 18px; font-size: 26px; }
+
+.post-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
+    gap: var(--gap);
+}
+.post-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--entry);
+    transition: transform .2s ease, border-color .2s ease;
+}
+.post-card:hover, .post-card:focus-within { transform: translateY(-3px); border-color: var(--spring); }
+/* Shows through when a post has no picture */
+.post-card-image { aspect-ratio: 16 / 9; background: linear-gradient(135deg, #7fb4dc, #cfe8f3 60%, #7cc795); }
+.post-card-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.post-card-body { display: flex; flex-direction: column; flex: 1; padding: 18px 20px 20px; }
+.post-card h3 { font-size: 20px; line-height: 1.3; }
+.post-card h3 a::after { content: ""; position: absolute; inset: 0; }
+.post-card p { margin: 8px 0 16px; color: var(--secondary); font-size: 15px; line-height: 1.55; }
+.post-card-meta { margin-top: auto; color: var(--secondary); font-size: 13px; }
+
+/* Posts page: picture beside the text */
+@media (min-width: 601px) {
+    .post-entry:has(.entry-cover) { min-height: 158px; padding-inline-start: 264px; }
+    .post-entry .entry-cover { position: absolute; inset: 0 auto 0 0; width: 240px; margin: 0; }
+    .post-entry .entry-cover img { height: 100%; object-fit: cover; border-radius: var(--radius) 0 0 var(--radius); }
+}
+
+/* Posts and pages */
+.post-content a:not(.anchor), .md-content a:not(.anchor) { color: var(--ice); }
+.post-content h2 { padding-inline-start: 12px; border-inline-start: 4px solid var(--spring); }
+.post-content figure img { border-radius: var(--radius); }
+.post-content figcaption p { color: var(--secondary); font-size: 14px; font-weight: 400; }
+
+@media (max-width: 600px) {
+    .home-hero-text { padding: 28px 22px 4px; }
+    .home-hero p { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .post-card, .post-entry { transition: none; }
+}

@@ -1,0 +1,39 @@
+{{- define "main" }}
+{{- $hero := resources.Get "images/hero.jpg" }}
+{{- $small := $hero.Resize "960x q82" }}
+<section class="home-hero">
+  <div class="home-hero-text">
+    <h1>{{ site.Params.homeInfoParams.Title }}</h1>
+    <p>{{ site.Params.homeInfoParams.Content | markdownify }}</p>
+    {{- with site.GetPage "/project" }}
+    <a class="hero-button" href="{{ .RelPermalink }}">See the final project</a>
+    {{- end }}
+  </div>
+  <img src="{{ $hero.RelPermalink }}" srcset="{{ $small.RelPermalink }} 960w, {{ $hero.RelPermalink }} {{ $hero.Width }}w"
+    sizes="(min-width: 1072px) 1024px, 100vw" width="{{ $hero.Width }}" height="{{ $hero.Height }}"
+    alt="The course in the headset: frozen coins and snowy buildings, with a patch of green ground that has thawed">
+</section>
+
+{{- /* Oldest first, so the project reads as a story. */}}
+{{- $posts := (where site.RegularPages "Section" "posts").ByDate }}
+<h2 class="home-heading">The story so far</h2>
+<div class="post-cards">
+  {{- range $posts }}
+  <article class="post-card">
+    <div class="post-card-image">
+      {{- $cover := "" }}
+      {{- with .Params.cover.image }}{{ $cover = . }}{{ end }}
+      {{- with and $cover (.Resources.GetMatch $cover) }}
+      {{- $thumb := .Fill "720x405 q82" }}
+      <img src="{{ $thumb.RelPermalink }}" width="720" height="405" loading="lazy" alt="">
+      {{- end }}
+    </div>
+    <div class="post-card-body">
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      <p>{{ .Summary | plainify | htmlUnescape }}</p>
+      <span class="post-card-meta">{{ .Date.Format "2 January 2006" }} · {{ .ReadingTime }} min read{{ if .Draft }} · draft{{ end }}</span>
+    </div>
+  </article>
+  {{- end }}
+</div>
+{{- end }}
